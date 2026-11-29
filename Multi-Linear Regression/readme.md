@@ -14,9 +14,9 @@ Here we salary is dependent on students percentage and iq both so we have to two
 
 so, similar to the Linear Regression our equation will be,
 
-$$
+```math
 y = \beta_0 + \beta_1 x_1 + \beta_2 x_2
-$$
+```
 here, $x_1$ is the student's percentage, and
         $x2$ is the student's IQ
 
@@ -24,9 +24,9 @@ In Multi Linear Regression, we deal in more than 2 axis. like, according to the 
 
 So, this means that our equation for multi linear regression keeps on increasing. So we need a `Generic Multi Linear Regression's equation`.
 
-$$
+```math
 y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 + ....... + \beta_n x_n
-$$
+```
 `In Multi Linear Regression`, our main goal is to find the values of  $\beta_0$ , $\beta_1$, $\beta_2$, ..... , $\beta_n$
 
 we can also understand $\beta_0$ as the intercept and $beta_1$ slope of $x_1$
@@ -58,19 +58,19 @@ and, the predicted placement package by our regression model as  $\hat{Y}$
 
 so our predicted value for first student can be like this,
 
-$$
+```math
 \hat{Y_1} = \beta_0 + \beta_1 8 + \beta_2 80
-$$
+```
 
 Here, $\beta$ is the same as we have discussed above. So, this the predicted percentage of one student, similarly we can predict values of all the students as well. and currently as there are only two deciding factors. lets, say if there are like m independed features so our equation will look something like this.
 
-$$
+```math
 \hat{Y_1} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 + ....... + \beta_n x_n
-$$
+```
 
 now if we have like n students and we want to showcase the predicted values of those N students. we can do it with the help of matrics like this
 
-$$
+```math
 \hat{Y} =
 \begin{bmatrix}
 \hat{Y_1} \\
@@ -79,13 +79,13 @@ $$
 \vdots \\
 \hat{Y_n}
 \end{bmatrix}
-$$
+```
 
 So, here we have putted each and every predicted value in a matrix and $\hat{Y}$ denotes this matrix
 
 here our actual output vector will be like this
 
-$$
+```math
 Y =
 \begin{bmatrix}
 Y_1 \\
@@ -94,11 +94,10 @@ Y_3 \\
 \vdots \\
 Y_n
 \end{bmatrix}
-$$
+```
 
 so, now we can write equation of this matrix as.
 ```math
-$$
 \begin{bmatrix}
 \hat{Y}_1\\
 \hat{Y}_2\\
@@ -114,12 +113,11 @@ $$
 \vdots\\
 \beta_0+\beta_1X_{n1}+\beta_2X_{n2}+\cdots+\beta_mX_{nm}
 \end{bmatrix}
-$$
 ```
 
 Now, we can break this right hand side as into dot product of two matrices.
 
-$$
+```math
 \begin{bmatrix}
 \hat{Y}_1 \\
 \hat{Y}_2 \\
@@ -143,14 +141,14 @@ $$
 \vdots \\
 \beta_m
 \end{bmatrix}
-$$
+```
 
 
 So, now to simplify the equation we can use notation to simply write the right hand side matrix as $X\beta$. So, our equation will be like 
 
-$$
+```math
 \boxed{\hat{Y}=X\beta}
-$$
+```
 `So, this is the equation of Multi Linear Regression`
 
 Lets look at the shape of each matrix,
@@ -179,9 +177,9 @@ So, our equation of `Sum of Squared Error` will be similar to that of LR
 
 i.e.
 
-$$
+```math
 E = \sum_{i=1}^n{(Y_i - \hat{Y_i})^2}
-$$
+```
 
 ---
 ### Deriving the Error Function
@@ -190,13 +188,13 @@ So our derived output is $\hat{Y}$ and our acutual output is Y
 
 like this we can write the `Residual Error` as 
 
-$$
+```math
 \boxed{e = Y - \hat{Y}}
-$$
+```
 
 so we can write it in matrix format as 
 
-$$
+```math
 \boxed{
 e 
 =
@@ -206,11 +204,11 @@ Y_2 - \hat{Y_2} \\
 \vdots \\
 Y_n - \hat{Y_n}
 \end{bmatrix}}
-$$
+```
 
 so, now lets multiply both size with the transpose of the matrix
 
-$$
+```math
 \boxed{
 e^Te
 = 
@@ -223,65 +221,65 @@ Y_2 - \hat{Y_2} \\
 \vdots \\
 Y_n - \hat{Y_n}
 \end{bmatrix}}
-$$
+```
 
 Now, if we multipy the RHS we get
 
-$$
+```math
 e^Te = (Y_1 - \hat{Y_1})^2 + (Y_2 - \hat{Y_2})^2 + \dots + (Y_n - \hat{Y_n})^2  
-$$
+```
 
-$$
+```math
 \boxed{e^Te = \sum_{i=1}^n{(Y_i - \hat{Y_i})^2}}
-$$
+```
 
 So, this is how our equation for Error function is derived and thus we can say that 
 
-$$
+```math
 \boxed{E = e^Te}
-$$
+```
 
 So, The main objective of the Error Function is to minimise the prediction error of our regression model. To achieve this, we need to find the optimal values of the regression coefficients $(\beta_0, \beta_1, \beta_2, \ldots, \beta_M)$ that produce the minimum difference between the actual and predicted values. Since simply adding residuals can cause positive and negative errors to cancel each other out, we use the Sum of Squared Errors (SSE) as our error function. Therefore, our goal is to find the values of $\beta$ that minimise the sum of squared residuals, resulting in the best-fitting regression model under the least-squares criterion.
 
 Now, in order to find $\beta$ we can write our equation as
 
-$$
+```math
 E = (Y - \hat{Y})^T(Y-\hat{Y})
-$$
+```
 
 here, we have used the residual error in place of $e$. Moving forard with equation.
 
-$$
+```math
 E = (Y^T - \hat{Y}^T)(Y - \hat{Y}) 
 \\[8pt]
 E = Y^TY - Y^T\hat{Y} - \hat{Y}^TY + \hat{Y}^T\hat{Y}
-$$
+```
 
 **These two expressions $Y^T\hat{Y}, \hat{Y}^TY$ are same.**
 
 The two expressions are mathematically equivalent because the dot product of two vectors is commutative. Therefore, changing the order of the vectors does not change the result.
 
-$$
+```math
  \boxed{Y^T\hat{Y}=\hat{Y}^TY} 
-$$
+```
 
 This is because both expressions produce a scalar value by multiplying corresponding elements of the two vectors and adding them together.
 
 Therefore:
 
-$$
+```math
 \boxed{-Y^T\hat{Y}-\hat{Y}^TY=-2Y^T\hat{Y}}
-$$
+```
 
 So, our equation will be,
 
-$$
+```math
 E = Y^TY - 2Y^T\hat{Y} + \hat{Y}^T\hat{Y} 
 \\[10pt]
 E= Y^TY - 2Y^TX\beta + (X\beta)^T(X\beta) 
 \\[10pt]
 E= Y^TY - 2Y^TX\beta + \beta^TX^TX\beta
-$$
+```
 
 here, we get $X\beta$ from the above derived equation i.e. $\hat{Y}=X\beta$ 
 
@@ -295,72 +293,86 @@ so, from the graph we get to know that at the `minima` we have to lowest $E$ val
 
 **Differentiating the Error Function**
 
-$$\boxed{\frac{dE}{d\beta}=0} $$
+```math
+\boxed{\frac{dE}{d\beta}=0} 
+```
 
 **Substituting the Error Function**
 
-$$-2Y^TX+2\beta^TX^TX=0$$
+```math
+-2Y^TX+2\beta^TX^TX=0
+```
 
 **Rearranging the Equation**
 
-$$2\beta^TX^TX=2Y^TX$$
+```math
+2\beta^TX^TX=2Y^TX
+```
 
 **Dividing both sides by 2:**
 
-$$\boxed{\beta^TX^TX=Y^TX}$$
+```math
+\boxed{\beta^TX^TX=Y^TX}
+```
 .
 **Multiplying by the inverse matrix**
 
-$$
+```math
 \beta^T X^T X (X^T X)^{-1}
 =
 Y^T X (X^T X)^{-1}
-$$
+```
 
 **Differentiation of the quadratic term**
 
-$$
+```math
 \frac{d}{d\beta}(\beta^T X^T X\beta)
 =
 2\beta^T X^T X
-$$
+```
 
 
 This uses the matrix differentiation rule for a symmetric matrix $(A)$:
 
-$$
+```math
 \frac{d}{d\beta}(\beta^T A\beta)=2\beta^T A 
-$$
+```
 
 **Symmetric matrix property**
 
-$$
+```math
 (X^T X)^T=X^T X
-$$
+```
 
 Since:
 
-$$ A^T=A $$
+```math
+ A^T=A 
+```
 
 The matrix $(X^TX)$ is symmetric.
 
 Its inverse is also symmetric:
 
-$$ \left[(X^TX)^{-1}\right]^T=(X^TX)^{-1} $$
+```math
+ \left[(X^TX)^{-1}\right]^T=(X^TX)^{-1} 
+```
 
 **Taking the transpose**
 
-$$
+```math
 \beta =
 \left[(X^T X)^{-1}\right]^T
 (X^T Y)
-$$
+```
 
 **Final Ordinary Least Squares (OLS) Equation**
 
 Using the symmetric matrix property:
 
-$$\boxed{ \beta=(X^TX)^{-1}X^TY }$$
+```math
+\boxed{ \beta=(X^TX)^{-1}X^TY }
+```
 
 Final OLS Solution
 
@@ -374,7 +386,9 @@ This equation gives us the optimal regression coefficients that minimise the sum
 
 We have already derived the Ordinary Least Squares (OLS) equation:
 
-$$ \boxed{\beta=(X^TX)^{-1}X^TY} $$
+```math
+ \boxed{\beta=(X^TX)^{-1}X^TY} 
+```
 
 Before proceeding, let's understand the dimensions of each matrix to ensure that the multiplication is mathematically valid.
 
@@ -399,11 +413,15 @@ The dimensions of the matrices are:
 
 Substituting the dimensions into the OLS equation:
 
-$$ \underbrace{(M+1)\times(M+1)}\_{(X^TX)^{-1}} \times \underbrace{(M+1)\times N}\_{X^T} \times \underbrace{N\times1}\_{Y} $$
+```math
+ \underbrace{(M+1)\times(M+1)}\_{(X^TX)^{-1}} \times \underbrace{(M+1)\times N}\_{X^T} \times \underbrace{N\times1}\_{Y} 
+```
 
 The resulting dimensions are:
 
-$$ \boxed{\beta=(M+1)\times1} $$
+```math
+ \boxed{\beta=(M+1)\times1} 
+```
 
 Therefore, the coefficient vector contains $(M+1)$ values, including the intercept $(\beta_0)$.
 
@@ -415,29 +433,41 @@ A matrix is called a **Symmetric Matrix** when its transpose is equal to the ori
 
 Mathematically:
 
-$$ \boxed{A^T=A} $$
+```math
+ \boxed{A^T=A} 
+```
 
 In our OLS derivation, we encounter the matrix $(X^TX)$.
 
 Let's check whether this matrix is symmetric:
 
-$$ (X^TX)^T $$
+```math
+ (X^TX)^T 
+```
 
 Using the transpose property:
 
-$$ (AB)^T=B^TA^T $$
+```math
+ (AB)^T=B^TA^T 
+```
 
 We get:
 
-$$ (X^TX)^T=X^T(X^T)^T $$
+```math
+ (X^TX)^T=X^T(X^T)^T 
+```
 
 Since:
 
-$$ (X^T)^T=X $$
+```math
+ (X^T)^T=X 
+```
 
 Therefore:
 
-$$ \boxed{(X^TX)^T=X^TX} $$
+```math
+ \boxed{(X^TX)^T=X^TX} 
+```
 
 Hence, $(X^TX)$ is a symmetric matrix.
 
@@ -447,49 +477,69 @@ An important property of matrices is that **the inverse of a symmetric and inver
 
 Mathematically:
 
-$$ \boxed{(A^{-1})^T=A^{-1}} $$
+```math
+ \boxed{(A^{-1})^T=A^{-1}} 
+```
 
 ### **Derivation**
 
 We know that the product of a matrix and its inverse gives the identity matrix:
 
-$$ AA^{-1}=I $$
+```math
+ AA^{-1}=I 
+```
 
 Taking transpose on both sides:
 
-$$ (AA^{-1})^T=I^T $$
+```math
+ (AA^{-1})^T=I^T 
+```
 
 Using the transpose property:
 
-$$ (A^{-1})^TA^T=I $$
+```math
+ (A^{-1})^TA^T=I 
+```
 
 Since $(A)$ is symmetric:
 
-$$ A^T=A $$
+```math
+ A^T=A 
+```
 
 Therefore:
 
-$$ (A^{-1})^TA=I $$
+```math
+ (A^{-1})^TA=I 
+```
 
 Multiplying both sides by $(A^{-1})$ on the right:
 
-$$ (A^{-1})^TAA^{-1}=IA^{-1} $$
+```math
+ (A^{-1})^TAA^{-1}=IA^{-1} 
+```
 
 Simplifying:
 
-$$ \boxed{(A^{-1})^T=A^{-1}} $$
+```math
+ \boxed{(A^{-1})^T=A^{-1}} 
+```
 
 ### **Applying this property to MLR**
 
 We already established that:
 
-$$ A=X^TX $$
+```math
+ A=X^TX 
+```
 
 Since $(X^TX)$ is symmetric, its inverse is also symmetric.
 
 Therefore:
 
-$$ \boxed{ [(X^TX)^{-1}]^T=(X^TX)^{-1} } $$
+```math
+ \boxed{ [(X^TX)^{-1}]^T=(X^TX)^{-1} } 
+```
 
 This property will help us derive the final OLS equation.
 
@@ -497,39 +547,57 @@ This property will help us derive the final OLS equation.
 
 We previously obtained:
 
-$$ \beta^TX^TX=Y^TX $$
+```math
+ \beta^TX^TX=Y^TX 
+```
 
 Multiplying both sides by $((X^TX)^{-1})$ on the right:
 
-$$ \beta^TX^TX(X^TX)^{-1} = Y^TX(X^TX)^{-1} $$
+```math
+ \beta^TX^TX(X^TX)^{-1} = Y^TX(X^TX)^{-1} 
+```
 
 Since:
 
-$$ X^TX(X^TX)^{-1}=I $$
+```math
+ X^TX(X^TX)^{-1}=I 
+```
 
 We get:
 
-$$ \beta^T=Y^TX(X^TX)^{-1} $$
+```math
+ \beta^T=Y^TX(X^TX)^{-1} 
+```
 
 Now, taking transpose on both sides:
 
-$$ (\beta^T)^T= [Y^TX(X^TX)^{-1}]^T $$
+```math
+ (\beta^T)^T= [Y^TX(X^TX)^{-1}]^T 
+```
 
 Using the transpose property:
 
-$$ (ABC)^T=C^TB^TA^T $$
+```math
+ (ABC)^T=C^TB^TA^T 
+```
 
 We get:
 
-$$ \beta= [(X^TX)^{-1}]^TX^T Y $$
+```math
+ \beta= [(X^TX)^{-1}]^TX^T Y 
+```
 
 From the symmetric inverse property:
 
-$$ [(X^TX)^{-1}]^T=(X^TX)^{-1} $$
+```math
+ [(X^TX)^{-1}]^T=(X^TX)^{-1} 
+```
 
 Substituting:
 
-$$ \boxed{ \beta=(X^TX)^{-1}X^TY } $$
+```math
+ \boxed{ \beta=(X^TX)^{-1}X^TY } 
+```
 
 Final OLS Equation
 
