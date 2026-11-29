@@ -97,7 +97,7 @@ Y_n
 $$
 
 so, now we can write equation of this matrix as.
-
+```math
 $$
 \begin{bmatrix}
 \hat{Y}_1\\
@@ -115,7 +115,7 @@ $$
 \beta_0+\beta_1X_{n1}+\beta_2X_{n2}+\cdots+\beta_mX_{nm}
 \end{bmatrix}
 $$
-
+```
 
 Now, we can break this right hand side as into dot product of two matrices.
 
