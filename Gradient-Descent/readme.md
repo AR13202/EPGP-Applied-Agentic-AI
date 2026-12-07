@@ -215,6 +215,218 @@ Once the algorithm completes the specified number of iterations, it stops. Here,
 
 ---
 
+### Mathematical Formulation
+
+we understood Gradient Descent intuitively using the mountain analogy. Now, let's convert that intuition into mathematical equations.
+
+1. The problem: Finding the best-fit line
+Suppose we have a dataset and want to apply Linear Regression.
+
+Our objective is to find the best-fit straight line:
+\[
+\hat y=mx+b
+\]
+
+Where:
+- \(m\) = slope of the line
+- \(b\) = intercept of the line
+- \(x\) = input feature
+- \(\hat y\) = predicted output
+We need to find the correct values of \(m\) and \(b\).
+
+For simplicity, the lecture fixes the slope at:
+\[
+m=78.35
+\]
+
+So, instead of optimizing two parameters, we only need to optimize \(b\).
+
+Our objective is to find the optimal intercept \(b\).
+2. Step 1 – Initialize the parameter
+Gradient Descent needs a starting point.
+
+We randomly initialize the intercept:
+\[
+b=b_0
+\]
+
+For example:
+\[
+b_0=0
+\]
+
+This is just our initial guess. It does not have to be the correct value.
+
+Think of it like starting at some random position on a mountain. We will gradually move towards the bottom.
+3. Step 2 – Define the loss function
+How do we know whether our current intercept is correct?
+
+We calculate the prediction error using a loss function.
+
+For Linear Regression, the lecture uses the Sum of Squared Errors:
+\[
+L(b)=\sum_{i=1}^{n}(y_i-\hat y_i)^2
+\]
+
+Since:
+\[
+\hat y_i=mx_i+b
+\]
+
+We can substitute it into the loss function:
+\[
+\boxed{L(b)=\sum_{i=1}^{n}(y_i-mx_i-b)^2}
+\]
+
+Where:
+- \(n\) = total number of data points
+- \(y_i\) = actual output
+- \(mx_i+b\) = predicted output
+- \(y_i-mx_i-b\) = prediction error
+Intuition: The loss function tells us how far our current regression line is from the actual data points. Our goal is to minimize this loss.
+4. Step 3 – Calculate the slope (derivative)
+Now comes the most important mathematical step.
+
+We know our current intercept \(b\), and we can calculate its loss.
+
+But we still need to answer:
+
+Should we increase or decrease the value of \(b\)?
+
+To answer this, we calculate the derivative of the loss function with respect to \(b\).
+\[
+\frac{dL}{db}
+=
+\frac{d}{db}
+\left[
+\sum_{i=1}^{n}(y_i-mx_i-b)^2
+\right]
+\]
+
+We take the summation outside the differentiation:
+\[
+\frac{dL}{db}
+=
+\sum_{i=1}^{n}
+\frac{d}{db}(y_i-mx_i-b)^2
+\]
+
+Using the chain rule:
+\[
+\frac{d}{db}(u^2)=2u\frac{du}{db}
+\]
+
+Here:
+\[
+u=y_i-mx_i-b
+\]
+
+And:
+\[
+\frac{du}{db}=-1
+\]
+
+Therefore:
+\[
+\frac{dL}{db}
+=
+\sum_{i=1}^{n}
+2(y_i-mx_i-b)(-1)
+\]
+
+Finally:
+\[
+\boxed{
+\frac{dL}{db}
+=
+-2\sum_{i=1}^{n}(y_i-mx_i-b)
+}
+\]
+
+If we put `b=0` we get
+
+\[
+\boxed{\frac{dL}{db}=-2\sum_{i=1}^{n}(y_i-mx_i)}
+\]
+
+This gives us the slope of the loss function at \(b=0\).
+
+
+Important formula
+This derivative tells us the direction in which the loss function is increasing or decreasing at our current value of \(b\).
+- Negative derivative → increase \(b\).
+- Positive derivative → decrease \(b\).
+- Zero derivative → stationary point (for this convex loss function, its minimum).
+5. Step 4 – Calculate the step size
+Now that we have the derivative, we know which direction to move.
+
+But how much should we move?
+
+For that, we use the Learning Rate (\(\alpha\)).
+\[
+\text{Step Size}=\alpha\times\frac{dL}{db}
+\]
+
+Where:
+- \(\alpha\) = learning rate
+- \(\frac{dL}{db}\) = derivative or slope
+The learning rate controls how big each update should be.
+
+For example, if:
+\[
+\alpha=0.1
+\]
+
+And:
+\[
+\frac{dL}{db}=-20
+\]
+
+Then:
+\[
+\text{Step Size}=0.1\times(-20)=-2
+\]
+
+The negative sign indicates the direction of the update.
+6. Step 5 – Update the intercept
+This is the actual Gradient Descent update rule:
+\[
+\boxed{
+b_{\text{new}}=b_{\text{old}}-
+\alpha\frac{dL}{db}
+}
+\]
+
+In simple words:
+
+New value = Old value − Step Size
+
+Let's use the previous example:
+\[
+b_{\text{old}}=0
+\]
+
+\[
+\alpha=0.1
+\]
+
+\[
+\frac{dL}{db}=-20
+\]
+
+Substitute:
+\[
+b_{\text{new}}=0-(0.1\times-20)
+\]
+
+\[
+\boxed{b_{\text{new}}=2}
+\]
+
+Our intercept has moved from 0 to 2.
+
+Now we repeat the same process using the new value of \(b\).
+
 
 
 
