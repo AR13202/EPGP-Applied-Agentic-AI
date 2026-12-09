@@ -428,5 +428,30 @@ Our intercept has moved from 0 to 2.
 Now we repeat the same process using the new value of \(b\).
 
 
+---
 
+
+### Effect of Learning Rate
+
+
+![alt text](image-1.png)
+
+image 1 - learning rate is small
+image 2 - learning rate is appropriate
+image 3 - learning rate is too high
+
+Learning Rate depends on our data we need to fine tune it according to our data. Too high and too low learning rate can bring incorrect result.
+
+**Gradient Descent is an optimzation technique it can be used in various concepts of machine learning from Linear Regression to Logistic Regression given our loss function is differentiable**
+
+### Calculating M in Gradient Descent
+
+
+for this we need to differentiate our loss function with respect to m
+
+so,
+
+$$
+\frac{dl}{db} = -2\sum{(y_i-mx_i-b)} x_i
+$$
 
